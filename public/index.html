@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Погода за координатами</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-overlay"></div>
+
+  <header class="header">
+    <div class="brand">
+      <span class="logo">sun</span>
+      <span class="title">WeatherNow</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-link active">Головна</a>
+      <a href="/graphql" class="nav-link" target="_blank">GraphiQL</a>
+      <a href="#" class="nav-link">Про сервіс</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Погода за координатами</h1>
+      <p class="muted">Введіть широту та довготу, оберіть спосіб запиту (REST або GraphQL) і отримайте актуальні дані з Open-Meteo.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="lat">Широта (lat)</label>
+          <input id="lat" type="number" step="any" value="50.45" placeholder="напр., 50.45" />
+        </div>
+        <div class="field">
+          <label for="lon">Довгота (lon)</label>
+          <input id="lon" type="number" step="any" value="30.523" placeholder="напр., 30.523" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnRest" class="btn btn-primary">Надіслати (REST)</button>
+        <button id="btnGql" class="btn btn-secondary">Надіслати (GraphQL)</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="now">
+        <div class="now-left">
+          <div class="now-row">
+            <div class="now-temp" id="nowTemp">—°C</div>
+            <div class="now-meta">
+              <div id="nowTime" class="now-time">—</div>
+              <div class="now-source">Джерело: <span id="nowSource">—</span></div>
+            </div>
+          </div>
+          <div class="now-row">
+            <div class="chip"> <span id="nowWind">— м/с</span></div>
+            <div class="chip"> <span id="nowDir">—°</span></div>
+          </div>
+        </div>
+        <div class="now-right">
+          <div class="icon-sun" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <h2 class="mt16">Відповідь API</h2>
+      <pre class="output" id="out">натисніть кнопку...</pre>
+
+      <p class="footer muted">
+        Порада: ти можеш змінити фон — заміни файл <code>public/assets/bg.jpg</code> на своє фото.
+      </p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
